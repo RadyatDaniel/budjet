@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+  <h2>Create Account</h2>
+
+  <form method="POST" action="/register/" autocomplete="on">
+    {% csrf_token %}
+
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="text" name="username" placeholder="Username" required><br>
+
+    <input type="password" name="password" id="password" placeholder="Password" required>
+
+    <label>
+      <input type="checkbox" id="togglePassword"> Show Password
+    </label>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <div class="divider">OR</div>
+
+  <!-- Continue With Google -->
+  <a href="/auth/google/" class="google-btn">Continue with Google</a>
+
+  <p>Already have an account? <a href="/login/">Login</a></p>
+</div>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <p><a href="/profile/">View Profile</a></p>
+
+</head>
+<body>
+  <h2>Welcome to your Budget Dashboard</h2>
+  <p>You are logged in!</p>
+  <h3>Create Transaction</h3>
+<form id="transactionForm">
+  <input name="amount" placeholder="Amount" required><br>
+  <input name="category" placeholder="Category" required><br>
+  <input name="description" placeholder="Description"><br>
+  <input name="date" type="date" required><br>
+  <button type="submit">Add Transaction</button>
+</form>
+
+<h3>Create Goal</h3>
+<form id="goalForm">
+  <input name="name" placeholder="Goal Name" required><br>
+  <input name="target_amount" placeholder="Target Amount" required><br>
+  <input name="current_amount" placeholder="Current Amount" required><br>
+  <button type="submit">Add Goal</button>
+</form>
+
+<h3>Your Transactions</h3>
+<ul id="transactionList"></ul>
+
+<h3>Your Goals</h3>
+<ul id="goalList"></ul>
+
+  <button onclick="logout()">Logout</button>
+  <script>
+    if (!localStorage.getItem("access")) {
+      window.location.href = "/";
+    }
+    function logout() {
+      localStorage.removeItem("access");
+      window.location.href = "/";
+    }
+  </script>
+</body>
+</html>
